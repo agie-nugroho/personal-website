@@ -249,6 +249,23 @@ if (reduceMotion.matches || !("IntersectionObserver" in window)) {
   revealTargets.forEach((el) => observer.observe(el));
 }
 
+/* Masked lines: stop clipping once the line is in place, so no browser's
+   font metrics can cut the top of a capital or the tail of a "g". */
+document.querySelectorAll<HTMLElement>(".mask").forEach((mask) => {
+  const inner = mask.querySelector<HTMLElement>(".mask-inner");
+  const settle = () => mask.classList.add("is-settled");
+  if (!inner || reduceMotion.matches) {
+    settle();
+    return;
+  }
+  inner.addEventListener("animationend", (event) => {
+    if (event.target === inner) settle();
+  });
+  inner.addEventListener("transitionend", (event) => {
+    if (event.target === inner && event.propertyName === "transform") settle();
+  });
+});
+
 /* Count-up for key figures ([data-count]) --------------------------- */
 // Counts the first number in the text up from zero once it is on screen, then
 // leaves the original text in place, so "4 of 35" or "3.80 / 4.00" stay exact.

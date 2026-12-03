@@ -98,9 +98,20 @@ const facts = [
      role sits in the space beside "Agie", its last line on the same baseline.
      Offsets are in units of the name size (--name): "Agie" is 1.34em wide
      with this tracking, and the first baseline sits 0.80em below the top. */
+  /* Phones: the name shares the row with a 6.5rem photo, so its size follows
+     the column that is left (100vw minus 10.25rem of photo, gap and page
+     padding). "Nugroho" plus its indent is about 3.55em wide, so dividing by
+     3.6 makes it fill the column on every phone without running into the
+     photo: about 43px on a 320px screen, 52px on an iPhone SE, 66px on an
+     iPhone 16 Pro. */
   .hero-name {
-    --name: clamp(3.25rem, 11vw, 8.5rem);
+    --name: clamp(2.6rem, calc((100vw - 10.25rem) / 3.6), 4.6rem);
     position: relative;
+  }
+  @media (min-width: 640px) {
+    .hero-name {
+      --name: clamp(3.25rem, 11vw, 8.5rem);
+    }
   }
   .hero-name h1 {
     font-size: var(--name);
