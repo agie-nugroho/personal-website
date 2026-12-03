@@ -1,52 +1,63 @@
-export type SkillGroup = {
-  label: string;
-  note: string;
-  items: string[];
+export type Skill = {
+  name: string;
+  detail: string;
+  /** Where the skill was actually used. Only things shown elsewhere on the site. */
+  evidence: string;
 };
 
-export const skills: SkillGroup[] = [
+export const skills: Skill[] = [
   {
-    label: "Programming",
-    note: "Querying and scripting the analysis",
-    items: ["SQL", "Python"],
+    name: "SQL",
+    detail: "SQL Server, MySQL · joins, CTEs, window functions",
+    evidence:
+      "Nashville housing cleaning, COVID-19 exploration, four NgulikData SQL certificates.",
   },
   {
-    label: "Analytics",
-    note: "From raw records to a defensible answer",
-    items: [
-      "Data cleaning",
-      "Data validation",
-      "Data wrangling",
-      "Exploratory data analysis",
-      "Statistical analysis",
-      "Reporting",
-    ],
+    name: "Excel",
+    detail: "Cleaning, validation, pivot tables, dashboards",
+    evidence: "50+ survey datasets at BPS Kota Bekasi, FIFA player dashboard.",
   },
   {
-    label: "Visualisation & BI",
-    note: "Dashboards people actually read",
-    items: ["Power BI", "Tableau", "Microsoft Excel", "Pivot tables"],
+    name: "Python",
+    detail: "Pandas, NumPy, Matplotlib, Seaborn",
+    evidence:
+      "Doctor coverage analysis, shopping cart cleaning, thesis model simulation.",
   },
   {
-    label: "Python libraries",
-    note: "The everyday analysis stack",
-    items: ["Pandas", "NumPy", "Matplotlib", "Scikit-learn (basic)", "Seaborn"],
+    name: "Tableau",
+    detail: "Dashboards on Tableau Public",
+    evidence: "COVID-19 deaths and vaccinations dashboard.",
   },
   {
-    label: "Databases",
-    note: "Where the data lives",
-    items: ["SQL Server", "MySQL"],
-  },
-  {
-    label: "Web & tooling",
-    note: "From the Coding Camp capstone",
-    items: ["Git", "GitHub", "HTML", "CSS", "JavaScript", "Node.js", "REST APIs"],
+    name: "Statistics and modelling",
+    detail: "Descriptive statistics, regression, differential equations",
+    evidence: "Mathematics degree, SEAR thesis model with sensitivity analysis.",
   },
 ];
 
-export const stats = [
-  { value: 50, suffix: "+", label: "Survey datasets processed at BPS" },
-  { value: 3.8, suffix: "/4.00", label: "GPA, Mathematics — Unsoed", decimals: 2 },
-  { value: 10, suffix: "+", label: "Academic data projects completed" },
-  { value: 900, suffix: "+", label: "Hours of full-stack training" },
+/** Names for the moving ticker. Only tools already listed in `skills` above. */
+export const ticker = [
+  "SQL",
+  "SQL Server",
+  "MySQL",
+  "Window functions",
+  "Excel",
+  "Pivot tables",
+  "Python",
+  "Pandas",
+  "NumPy",
+  "Matplotlib",
+  "Seaborn",
+  "Tableau",
+  "Regression",
+  "Differential equations",
+];
+
+/** Tools used in training or coursework but without a public project yet. */
+export const familiar = [
+  "Power BI",
+  "Scikit-learn (basics)",
+  "Git and GitHub",
+  "HTML, CSS, JavaScript",
+  "Node.js and REST APIs",
 ];

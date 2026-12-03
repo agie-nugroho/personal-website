@@ -1,0 +1,32 @@
+---
+/*
+  Collapses long text on phones and tablets (below 1024px) behind a
+  "Read more" button. The full text is always in the page: it is only cut off
+  visually, and from 1024px up it shows in full with no button.
+  Without JavaScript nothing is collapsed.
+*/
+interface Props {
+  /** Visible height while collapsed, e.g. "8rem". */
+  height?: string;
+  class?: string;
+}
+
+const { height = "8rem", class: className = "" } = Astro.props;
+const id = `rm-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<div class:list={["read-more", className]} data-read-more style={`--rm-h:${height}`}>
+  <div class="read-more-body" id={id}>
+    <slot />
+  </div>
+  <button
+    type="button"
+    class="read-more-toggle"
+    aria-expanded="false"
+    aria-controls={id}
+    hidden
+  >
+    <span data-rm-label>Read more</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+</div>

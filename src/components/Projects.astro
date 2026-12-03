@@ -1,179 +1,230 @@
 ---
 import SectionHeading from "./SectionHeading.astro";
 import Icon from "./Icon.astro";
-import { projects, projectFilters } from "../data/projects";
+import { projects } from "../data/projects";
 import { withBase } from "../lib/paths";
 ---
 
-<section id="work" data-section="work" class="section-y border-t border-line bg-raise">
+<!--
+  Below 1024px the cards sit in a horizontal, swipeable row (scroll-snap) so the
+  section stays one card tall. From 1024px they form a 3-column grid, with the
+  first project spanning two columns.
+-->
+<section id="projects" data-section class="section">
   <div class="shell">
     <SectionHeading
-      index="04"
-      title="Selected work."
-      kicker="Five projects across the analytics workflow — SQL cleaning, exploratory analysis, dashboards and reporting."
+      index="01"
+      title="Selected projects"
+      intro="Most of these are about getting messy data into a usable shape, with one analysis where the numbers had something to say. Each one links to its code."
     />
 
-    <div class="mt-10 flex flex-col gap-5 md:mt-12 md:flex-row md:items-center md:justify-between">
-      <div class="flex items-center gap-3 border-b border-line-strong pb-2 md:w-[280px]">
-        <Icon name="search" size={15} class="shrink-0 text-muted" />
-        <label for="project-search" class="sr-only">Search projects</label>
-        <input
-          id="project-search"
-          type="search"
-          placeholder="Search projects, tools, years…"
-          autocomplete="off"
-          class="w-full bg-transparent text-[13.5px] text-ink placeholder:text-muted focus:outline-none"
-        />
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by tool">
+    <div class="relative mt-6 md:mt-8" data-carousel>
+      <ol
+        class="project-track"
+        data-carousel-track
+        tabindex="0"
+        aria-label="Projects, scroll sideways for more"
+      >
         {
-          projectFilters.map((filter, i) => (
-            <button
-              type="button"
-              class:list={["filter-chip", { "is-active": i === 0 }]}
-              data-filter={filter}
-              aria-pressed={i === 0 ? "true" : "false"}
+          projects.map((project, i) => (
+            <li
+              class:list={["project-card group", i === 0 && "is-featured"]}
+              data-reveal
+              style={`--i:${i % 3}`}
             >
-              {filter}
-            </button>
-          ))
-        }
-        <span class="ml-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-          <span data-project-count>{String(projects.length).padStart(2, "0")}</span> shown
-        </span>
-      </div>
-    </div>
-
-    <div class="mt-10 border-b border-line">
-      {
-        projects.map((project) => (
-          <article
-            class="project-row border-t border-line transition-colors duration-500 hover:bg-paper"
-            data-project
-            data-tech={project.filters.join("|")}
-            data-preview-title={project.title}
-            data-preview-summary={project.summary}
-            data-preview-tools={project.tools.join(" · ")}
-            data-preview-meta={`${project.index} — ${project.year}`}
-            data-reveal
-          >
-            <div class="grid gap-5 px-1 py-9 md:grid-cols-[64px_minmax(0,1fr)] md:gap-8 md:py-11">
-              <div class="flex items-center gap-3 md:block">
-                <span class="font-mono text-[10.5px] tracking-[0.1em] text-accent">
-                  {project.index}
-                </span>
-                <span class="h-px w-4 bg-line-strong md:hidden" aria-hidden="true" />
-                <span class="font-mono text-[10.5px] text-muted md:mt-2 md:block">
-                  {project.year}
-                </span>
+              <div class="flex items-start justify-between gap-4">
+                <span class="display text-[18px] italic text-muted">{String(i + 1).padStart(2, "0")}</span>
+                <span class="text-right text-[12.5px] text-muted">{project.tools.slice(0, 3).join(" · ")}</span>
               </div>
 
-              <div>
-                <div class="flex flex-wrap items-start justify-between gap-x-10 gap-y-4">
-                  <h3 class="max-w-[22ch] font-display text-[clamp(1.5rem,3.1vw,2.1rem)] leading-[1.08] tracking-[-0.01em]">
-                    <a href={withBase(`/work/${project.slug}/`)} class="project-title-link" data-project-title>
+              <div class="card-body">
+                {project.figure && (
+                  <div class="card-figure">
+                    <p class="display text-[clamp(2.4rem,4vw,3.2rem)] leading-none text-accent" data-count>
+                      {project.figure.value}
+                    </p>
+                    <p class="mt-1.5 max-w-[15rem] text-[12.5px] leading-snug text-muted">
+                      {project.figure.label}
+                    </p>
+                    {project.figure.ratio && (
+                      <div
+                        class="mt-4 hidden w-max grid-cols-7 gap-1.5 sm:grid"
+                        role="img"
+                        aria-label={`${project.figure.ratio.part} of ${project.figure.ratio.whole} dots filled`}
+                      >
+                        {Array.from({ length: project.figure.ratio.whole }, (_, d) => (
+                          <span
+                            class:list={["dot", d < project.figure!.ratio!.part && "is-hit"]}
+                            style={`--d:${d}`}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div class="min-w-0">
+                  <h3 class="display text-[clamp(1.6rem,2.4vw,2rem)] leading-[1.1]">
+                    <a href={withBase(`/work/${project.slug}/`)} class="project-title card-link">
                       {project.title}
                     </a>
                   </h3>
-
-                  <div class="flex flex-wrap items-center gap-2">
-                    {project.links.map((link) => (
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3.5 py-2 font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper"
-                      >
-                        <Icon name={link.kind === "code" ? "github" : "external-link"} size={12} />
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
+                  <p class="mt-3 text-[15.5px] leading-[1.6] text-ink-soft">{project.question}</p>
+                  {project.findings && (
+                    <p class="mt-4 border-l border-accent pl-4 text-[14.5px] leading-[1.6] text-ink">
+                      <span class="sr-only">What I found: </span>
+                      {project.findings[0]}
+                    </p>
+                  )}
+                  {/* In the carousel every card takes the height of the tallest one,
+                      so cards with a figure also show their second finding below lg. */}
+                  {project.figure && project.findings?.[1] && (
+                    <p class="mt-3 border-l border-line pl-4 text-[14.5px] leading-[1.6] text-ink-soft lg:hidden">
+                      {project.findings[1]}
+                    </p>
+                  )}
+                  {/* Cards without a headline number show how the work was done,
+                      taken from the method list, so no card is left half empty. */}
+                  {(!project.findings || !project.figure) && (
+                    <div class="mt-4">
+                      <p class="label">What I did</p>
+                      <ol class="mt-2 space-y-2 text-[14.5px] leading-[1.55] text-ink-soft">
+                        {project.method.slice(project.findings ? 2 : 0, project.findings ? 4 : 3).map((step, n) => (
+                          <li class="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-2">
+                            <span class="display text-[16px] italic leading-[1.4] text-accent">{n + 1}</span>
+                            <span>{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
                 </div>
-
-                <p class="mt-3 max-w-2xl text-[13.5px] leading-relaxed text-muted">
-                  {project.summary}
-                </p>
-
-                <a
-                  href={withBase(`/work/${project.slug}/`)}
-                  class="project-cta mt-4 inline-flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-accent"
-                >
-                  Read the case study
-                  <Icon name="arrow-up-right" size={12} />
-                </a>
-
-                <div class="mt-6 grid max-w-3xl gap-5 sm:grid-cols-2">
-                  <div>
-                    <p class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">Problem</p>
-                    <p class="mt-1.5 text-[13px] leading-relaxed text-ink-soft">{project.problem}</p>
-                  </div>
-                  <div>
-                    <p class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">Approach</p>
-                    <p class="mt-1.5 text-[13px] leading-relaxed text-ink-soft">{project.approach}</p>
-                  </div>
-                </div>
-
-                <div class="mt-5 flex max-w-3xl items-start gap-2.5">
-                  <Icon name="lightbulb" size={14} class="mt-0.5 shrink-0 text-accent" />
-                  <p class="text-[13px] leading-relaxed text-ink">{project.insight}</p>
-                </div>
-
-                <ul class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-                  {project.tools.map((tool) => (
-                    <li class="font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted">
-                      {tool}
-                    </li>
-                  ))}
-                </ul>
               </div>
-            </div>
-          </article>
-        ))
-      }
-    </div>
 
-    <div id="project-preview" class="project-preview" aria-hidden="true">
-      <p class="project-preview__meta" data-pv-meta></p>
-      <p class="project-preview__title" data-pv-title></p>
-      <p class="project-preview__summary" data-pv-summary></p>
-      <p class="project-preview__tools" data-pv-tools></p>
-    </div>
+              <div class="relative z-10 mt-auto flex flex-wrap items-center gap-x-6 text-[14.5px] font-medium">
+                <a href={withBase(`/work/${project.slug}/`)} class="text-link tap gap-2" tabindex="-1">
+                  Method and findings
+                  <Icon name="arrow-up-right" size={14} class="row-arrow rotate-45" />
+                </a>
+                {project.links.map((link) => (
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" class="text-link tap gap-1.5">
+                    {link.label}
+                    <Icon name="arrow-up-right" size={13} class="text-muted" />
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
 
-    <p
-      data-project-empty
-      hidden
-      class="border-b border-line py-14 text-center text-[13.5px] text-muted"
-    >
-      No projects match that search — try another keyword or clear the filter.
-    </p>
+      <!-- Arrows sit on the left so the floating back-to-top button never covers them. -->
+      <div class="mt-4 flex items-center justify-between gap-4 lg:hidden">
+        <div class="flex gap-2">
+          <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous project">
+            <Icon name="arrow-up-right" size={16} class="-rotate-[135deg]" />
+          </button>
+          <button type="button" class="carousel-btn" data-carousel-next aria-label="Next project">
+            <Icon name="arrow-up-right" size={16} class="rotate-45" />
+          </button>
+        </div>
+        <p class="num text-[13px] text-muted" aria-live="polite">
+          <span data-carousel-current>1</span> of {projects.length}
+        </p>
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
-  .filter-chip {
+  /* Cards are sized to fill the row exactly (one on phones, two on tablets),
+     so no half-cut card is left showing at the edge. */
+  .project-track {
+    --gap: 0.875rem;
+    --per-view: 1;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-block: 0.25rem 0.5rem;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .project-track::-webkit-scrollbar {
+    display: none;
+  }
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    scroll-snap-align: start;
+    padding: 1.35rem;
     border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 0.4rem 0.85rem;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    background: transparent;
+    border-radius: 18px;
+    background: var(--paper);
     transition:
-      color 0.3s var(--ease-out-expo),
-      border-color 0.3s var(--ease-out-expo),
-      background-color 0.3s var(--ease-out-expo);
+      border-color 0.35s ease,
+      background-color 0.35s ease,
+      box-shadow 0.45s var(--ease-out),
+      translate 0.45s var(--ease-out);
   }
-  .filter-chip:hover {
-    color: var(--ink);
+  .project-card:hover {
     border-color: var(--line-strong);
+    background: var(--paper-raise);
   }
-  .filter-chip.is-active {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
+  /* The title link covers the whole card; the other links sit above it. */
+  .card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+  }
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  @media (min-width: 640px) {
+    .project-card {
+      padding: 1.6rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .project-track {
+      --gap: 1rem;
+      --per-view: 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .project-track {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-columns: auto;
+      gap: 1.25rem;
+      overflow: visible;
+      padding: 0;
+    }
+    .project-card {
+      padding: 1.75rem;
+    }
+    .project-card:hover {
+      translate: 0 -4px;
+      box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.35);
+    }
+    .project-card.is-featured {
+      grid-column: span 2;
+    }
+    .project-card.is-featured .card-body {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 2rem;
+    }
   }
 </style>

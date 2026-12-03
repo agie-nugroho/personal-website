@@ -2,49 +2,80 @@
 import SectionHeading from "./SectionHeading.astro";
 import Icon from "./Icon.astro";
 import { certifications } from "../data/certifications";
+
+/* On phones only the first few show; the rest open with "Show all". */
+const visibleOnPhone = 4;
 ---
 
-<section id="certifications" data-section="certifications" class="section-y">
+<section id="certificates" data-section class="section bg-raise">
   <div class="shell">
     <SectionHeading
-      index="05"
-      title="Proof of practice."
-      kicker="Nine credentials in SQL, Python, Excel and full-stack development — each one linked to its verifiable source."
+      index="04"
+      title="Certificates"
+      intro="Each one links to the issuer's verification page or to the entry on my LinkedIn."
     />
 
-    <div class="mt-12 border-b border-line md:mt-16">
+    <div class="cert-list mt-6 md:mt-8" data-cert-list>
+      <ul id="cert-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+        {
+          certifications.map((cert, i) => (
+            <li class:list={[i >= visibleOnPhone && "cert-extra"]} data-reveal style={`--i:${i % 3}`}>
+              <a
+                href={cert.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex h-full items-start justify-between gap-4 rounded-[14px] border border-line bg-paper p-4 transition-colors duration-300 hover:border-line-strong sm:p-5"
+              >
+                <span class="min-w-0">
+                  <span class="display block text-[1.3rem] leading-[1.2] transition-colors duration-300 group-hover:text-accent sm:text-[1.4rem]">
+                    {cert.title}
+                  </span>
+                  <span class="mt-1.5 block text-[13px] leading-snug text-muted">
+                    {cert.issuer} · {cert.track}
+                  </span>
+                  <span class="num mt-1 block text-[13px] font-medium text-ink-soft">{cert.period}</span>
+                </span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-paper">
+                  <Icon name="arrow-up-right" size={14} class="btn-arrow" />
+                </span>
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
       {
-        certifications.map((cert) => (
-          <a
-            href={cert.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group grid items-baseline gap-2 border-t border-line py-5 transition-colors duration-500 hover:bg-raise md:grid-cols-[120px_minmax(0,1fr)_160px_auto] md:gap-6 md:px-1"
-            data-reveal
+        certifications.length > visibleOnPhone && (
+          <button
+            type="button"
+            class="read-more-toggle mt-3 sm:hidden"
+            data-cert-toggle
+            aria-expanded="false"
+            aria-controls="cert-grid"
+            hidden
           >
-            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-              {cert.period}
-            </span>
-            <span>
-              <span class="block text-[14.5px] font-medium leading-snug text-ink transition-colors duration-300 group-hover:text-accent">
-                {cert.title}
-              </span>
-              <span class="mt-0.5 block text-[12.5px] text-muted">{cert.issuer}</span>
-            </span>
-            <span class="font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted">
-              {cert.track}
-            </span>
-            <span class="hidden items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted md:flex">
-              Credential
-              <Icon
-                name="arrow-up-right"
-                size={12}
-                class="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </span>
-          </a>
-        ))
+            <span data-cert-label>Show all {certifications.length} certificates</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+        )
       }
     </div>
   </div>
 </section>
+
+<style>
+  @media (max-width: 639.98px) {
+    :global(.js) .cert-list:not(.is-open) .cert-extra {
+      display: none;
+    }
+  }
+  @media (min-width: 640px) {
+    [data-cert-toggle] {
+      display: none;
+    }
+  }
+  .cert-list.is-open [data-cert-toggle] svg {
+    transform: rotate(180deg);
+  }
+</style>

@@ -1,70 +1,45 @@
 ---
 import SectionHeading from "./SectionHeading.astro";
+import ReadMore from "./ReadMore.astro";
 import { experience } from "../data/experience";
 ---
 
-<section id="experience" data-section="experience" class="section-y">
+<section id="experience" data-section class="section bg-raise">
   <div class="shell">
-    <SectionHeading
-      index="03"
-      title="Where the numbers came from."
-      kicker="Education, an internship processing official statistics, student leadership, and a thesis built on differential equations."
-    />
+    <SectionHeading index="02" title="Experience" intro="Thesis, degree, internship and student work, newest first." />
 
-    <div class="experience-timeline mt-12 md:mt-16">
-      <div class="timeline-rail" aria-hidden="true"><span data-timeline-fill></span></div>
+    <ol class="timeline relative mt-6 md:mt-8">
       {
-        experience.map((item) => (
-          <article
-            class="group grid gap-5 border-t border-line py-8 md:grid-cols-[190px_minmax(0,1fr)] md:gap-12 md:py-10"
-            data-reveal
-          >
-            <div class="flex items-start justify-between gap-4 md:block">
-              <p class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
-                {item.period}
-              </p>
-              <span class="rounded-full border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-muted md:mt-3 md:inline-block">
-                {item.kind}
-              </span>
+        experience.map((item, i) => (
+          <li class="relative grid gap-3 pb-8 pl-9 last:pb-0 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 lg:grid-cols-[260px_minmax(0,1fr)]">
+            <span
+              class="timeline-dot absolute left-0 top-[7px] h-[11px] w-[11px] rounded-full border border-accent bg-paper"
+              aria-hidden="true"
+            />
+            <div data-reveal style={`--i:${i % 3}`}>
+              <p class="num text-[14px] font-medium text-ink">{item.period}</p>
+              <p class="mt-1 text-[13px] text-muted">{item.kind}</p>
             </div>
 
-            <div>
-              <h3 class="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] leading-tight tracking-[-0.01em]">
-                {item.title}
-              </h3>
-              <p class="mt-1.5 text-[13.5px] text-ink-soft">
-                {item.org}
-                {item.location && <span class="text-muted"> · {item.location}</span>}
+            <div class="max-w-[44rem]" data-reveal style={`--i:${(i % 3) + 1}`}>
+              <h3 class="display text-[clamp(1.6rem,2.8vw,2rem)] leading-[1.15]">{item.title}</h3>
+              <p class="mt-1 text-[15px] text-muted">
+                {item.location ? `${item.org}, ${item.location}` : item.org}
               </p>
-
-              {item.summary && (
-                <p class="mt-4 max-w-2xl text-[13.5px] leading-relaxed text-muted">
-                  {item.summary}
-                </p>
-              )}
-
-              <ul class="mt-4 max-w-2xl space-y-2">
+              <ReadMore height="6.5rem" class="mt-4">
+              {item.summary && <p class="mb-3 text-[16px] text-ink">{item.summary}</p>}
+              <ul class="space-y-2 text-[16px] text-ink-soft">
                 {item.points.map((point) => (
-                  <li class="flex gap-3 text-[13.5px] leading-relaxed text-ink-soft">
-                    <span class="mt-[0.55em] h-px w-3 shrink-0 bg-line-strong" aria-hidden="true" />
-                    <span>{point}</span>
+                  <li class="relative pl-5 before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2.5 before:bg-line-strong">
+                    {point}
                   </li>
                 ))}
               </ul>
-
-              {item.tags && (
-                <ul class="mt-5 flex flex-wrap gap-2">
-                  {item.tags.map((tag) => (
-                    <li class="font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              </ReadMore>
             </div>
-          </article>
+          </li>
         ))
       }
-    </div>
+    </ol>
   </div>
 </section>

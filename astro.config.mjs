@@ -19,10 +19,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
 
-    optimizeDeps: {
-      include: ["gsap", "gsap/ScrollTrigger", "lenis"],
-    },
-
     server: previewHostname ? { allowedHosts: [previewHostname] } : {},
   },
 });

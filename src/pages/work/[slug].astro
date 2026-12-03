@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../../components/Icon.astro";
 import { projects } from "../../data/projects";
+import { site } from "../../data/site";
 import { withBase } from "../../lib/paths";
 import type { Project } from "../../data/projects";
 
@@ -18,208 +19,99 @@ interface Props {
 
 const { project } = Astro.props;
 const position = projects.findIndex((item) => item.slug === project.slug);
-const previous = position > 0 ? projects[position - 1] : undefined;
-const next = position < projects.length - 1 ? projects[position + 1] : undefined;
-
-const sections = [
-  { id: "problem", label: "The problem", body: project.problem },
-  { id: "approach", label: "The approach", body: project.approach },
-  { id: "insight", label: "What it showed", body: project.insight },
-];
-
-// A reading estimate from the words actually on the page — no invented metrics.
-const words = [project.summary, ...sections.map((section) => section.body)]
-  .join(" ")
-  .trim()
-  .split(/\s+/)
-  .filter(Boolean).length;
-const readingMinutes = Math.max(1, Math.round(words / 220));
+const next = projects[(position + 1) % projects.length];
 ---
 
-<BaseLayout title={`${project.title} — ${project.index}`} description={project.summary}>
-  <article class="pb-6 pt-[116px] md:pt-[148px]">
+<BaseLayout title={`${project.title} | ${site.name}`} description={project.summary} home={false}>
+  <article class="pb-20 pt-32 md:pb-28 md:pt-40">
     <div class="shell">
-      <a
-        href={withBase("/#work")}
-        class="inline-flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink"
-      >
-        <Icon name="arrow-up-right" size={12} class="rotate-[225deg]" />
-        Selected work
-      </a>
+      <a href={withBase("/#projects")} data-enter style="--i:0" class="text-link tap gap-2 text-[15px] font-medium"><Icon name="arrow-up-right" size={15} class="-rotate-[135deg]" />All projects</a>
 
-      <p class="eyebrow mt-8 flex items-center gap-3">
-        <span class="h-px w-6 bg-line-strong" aria-hidden="true"></span>
-        {project.index} — Case study
-      </p>
+      <div class="mt-10 grid gap-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <div class="md:order-2" data-enter style="--i:1">
+          <h1 class="display text-[clamp(2.8rem,7vw,5.5rem)] leading-[1] tracking-[-0.02em]">
+            {project.title}
+          </h1>
+          <p class="mt-5 max-w-[40rem] text-[18px] leading-[1.6] text-ink-soft">{project.question}</p>
 
-      <h1
-        class="mt-4 max-w-[20ch] font-display text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.98] tracking-[-0.02em]"
-      >
-        {project.title}
-      </h1>
-
-      <p class="mt-6 max-w-2xl text-[15px] leading-relaxed text-ink-soft">
-        {project.summary}
-      </p>
-
-      <dl
-        class="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-7 sm:grid-cols-4"
-      >
-        <div class="flex flex-col gap-1.5">
-          <dt class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">Year</dt>
-          <dd class="text-[13.5px] text-ink">{project.year}</dd>
-        </div>
-        <div class="flex flex-col gap-1.5">
-          <dt class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">Role</dt>
-          <dd class="text-[13.5px] text-ink">Data analysis</dd>
-        </div>
-        <div class="flex flex-col gap-1.5">
-          <dt class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">Read</dt>
-          <dd class="text-[13.5px] text-ink">{readingMinutes} min</dd>
-        </div>
-        <div class="flex flex-col gap-1.5">
-          <dt class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">Tools</dt>
-          <dd class="text-[13.5px] text-ink">{project.tools.join(" · ")}</dd>
-        </div>
-      </dl>
-
-      <div class="mt-8 flex flex-wrap gap-2">
-        {
-          project.links.map((link) => (
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper"
-            >
-              <Icon name={link.kind === "code" ? "github" : "external-link"} size={12} />
-              {link.label}
-            </a>
-          ))
-        }
-        <button
-          type="button"
-          data-copy-link
-          class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper"
-        >
-          <Icon name="link" size={12} />
-          Copy link
-        </button>
-      </div>
-    </div>
-
-    <div
-      class="shell mt-14 grid gap-12 border-t border-line pt-10 md:mt-20 md:pt-14 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-20"
-    >
-      <nav aria-label="Sections" class="hidden lg:block">
-        <ul class="sticky top-28 space-y-3">
-          {
-            sections.map((section) => (
-              <li>
-                <a
-                  href={`#${section.id}`}
-                  data-spy-link={section.id}
-                  class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink"
-                >
-                  {section.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <div class="space-y-14 md:space-y-20">
-        {
-          sections.map((section) => (
-            <section id={section.id} class="scroll-mt-28" data-spy-target data-reveal>
-              <h2 class="font-display text-[clamp(1.6rem,3.4vw,2.4rem)] leading-[1.1] tracking-[-0.015em]">
-                {section.label}
-              </h2>
-              <p class="mt-4 max-w-2xl text-[14.5px] leading-relaxed text-ink-soft md:text-[15px]">
-                {section.body}
-              </p>
-            </section>
-          ))
-        }
-
-        <section class="border-t border-line pt-8" data-reveal>
-          <p class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">Stack</p>
-          <ul class="mt-4 flex flex-wrap gap-2">
+          <div class="mt-7 flex flex-wrap gap-3">
             {
-              project.tools.map((tool) => (
-                <li class="rounded-full border border-line px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-soft">
-                  {tool}
-                </li>
+              project.links.map((link) => (
+                <a href={link.href} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                  {link.label}
+                  <Icon name="arrow-up-right" size={15} class="text-muted" />
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
               ))
             }
-          </ul>
-        </section>
-      </div>
-    </div>
-
-    <div class="shell mt-16 md:mt-24">
-      <div class="flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
-        <div>
-          <p class="eyebrow">Next step</p>
-          <p class="mt-2 max-w-md font-display text-[clamp(1.3rem,2.6vw,1.8rem)] leading-tight">
-            Want the query, the file or the dashboard behind this?
-          </p>
+          </div>
         </div>
-        <a href={withBase("/#contact")} class="btn btn-solid self-start md:self-auto">
-          Let's talk
-          <Icon name="arrow-up-right" size={14} />
-        </a>
-      </div>
-    </div>
 
-    <nav aria-label="More case studies" class="shell mt-14 md:mt-20">
-      <div class="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2">
+        <dl class="space-y-5 text-[14px] md:order-1" data-enter style="--i:2">
+          {
+            project.figure && (
+              <div>
+                <dt class="sr-only">Key figure</dt>
+                <dd>
+                  <span class="display block text-[3.4rem] leading-none text-accent">
+                    {project.figure.value}
+                  </span>
+                  <span class="mt-2 block text-[13px] leading-snug text-muted">{project.figure.label}</span>
+                </dd>
+              </div>
+            )
+          }
+          <div>
+            <dt class="text-muted">Tools</dt>
+            <dd class="mt-2 flex flex-wrap gap-2">{project.tools.map((tool) => <span class="rounded-full border border-line px-3 py-1 text-[13px] text-ink-soft">{tool}</span>)}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="mt-16 border-b border-line md:mt-24">
+        <section class="grid gap-3 border-t border-line py-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 lg:grid-cols-[260px_minmax(0,1fr)]" data-reveal>
+          <h2 class="display text-[28px] leading-tight">Data</h2>
+          <p class="max-w-[44rem] text-[17px] text-ink-soft">{project.data}</p>
+        </section>
+
+        <section class="grid gap-3 border-t border-line py-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 lg:grid-cols-[260px_minmax(0,1fr)]" data-reveal>
+          <h2 class="display text-[28px] leading-tight">Method</h2>
+          <ol class="max-w-[44rem] list-decimal space-y-2 pl-5 text-[17px] text-ink-soft marker:text-muted">
+            {project.method.map((step) => <li class="pl-1">{step}</li>)}
+          </ol>
+        </section>
+
         {
-          previous ? (
-            <a
-              href={withBase(`/work/${previous.slug}/`)}
-              class="group flex flex-col gap-2 bg-paper p-6 transition-colors duration-500 hover:bg-raise md:p-7"
-            >
-              <span class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
-                ← Previous
-              </span>
-              <span class="font-display text-[clamp(1.15rem,2.2vw,1.5rem)] leading-tight transition-colors group-hover:text-accent">
-                {previous.title}
-              </span>
-            </a>
-          ) : (
-            <span class="hidden bg-paper sm:block" aria-hidden="true"></span>
+          project.findings && (
+            <section class="grid gap-3 border-t border-line py-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 lg:grid-cols-[260px_minmax(0,1fr)]" data-reveal>
+              <h2 class="display text-[28px] leading-tight">Findings</h2>
+              <ul class="max-w-[44rem] list-disc space-y-2 pl-5 text-[17px] text-ink marker:text-accent">
+                {project.findings.map((finding) => <li class="pl-1">{finding}</li>)}
+              </ul>
+            </section>
           )
         }
+
         {
-          next ? (
-            <a
-              href={withBase(`/work/${next.slug}/`)}
-              class="group flex flex-col items-end gap-2 bg-paper p-6 text-right transition-colors duration-500 hover:bg-raise md:p-7"
-            >
-              <span class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
-                Next →
-              </span>
-              <span class="font-display text-[clamp(1.15rem,2.2vw,1.5rem)] leading-tight transition-colors group-hover:text-accent">
-                {next.title}
-              </span>
-            </a>
-          ) : (
-            <a
-              href={withBase("/#work")}
-              class="group flex flex-col items-end gap-2 bg-paper p-6 text-right transition-colors duration-500 hover:bg-raise md:p-7"
-            >
-              <span class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
-                Back to
-              </span>
-              <span class="font-display text-[clamp(1.15rem,2.2vw,1.5rem)] leading-tight transition-colors group-hover:text-accent">
-                All projects
-              </span>
-            </a>
+          project.limits && (
+            <section class="grid gap-3 border-t border-line py-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 lg:grid-cols-[260px_minmax(0,1fr)]" data-reveal>
+              <h2 class="display text-[28px] leading-tight">Limitations</h2>
+              <p class="max-w-[44rem] text-[17px] text-ink-soft">{project.limits}</p>
+            </section>
           )
         }
       </div>
-    </nav>
+
+      <nav aria-label="Next project" class="pt-10" data-reveal>
+        <p class="label">Next project</p>
+        <a
+          href={withBase(`/work/${next.slug}/`)}
+          class="group display mt-2 inline-flex items-center gap-3 text-[clamp(1.9rem,4vw,3rem)] leading-tight transition-colors duration-300 hover:text-accent"
+        >
+          {next.title}
+          <Icon name="arrow-up-right" size={24} class="btn-arrow rotate-45" />
+        </a>
+      </nav>
+    </div>
   </article>
 </BaseLayout>

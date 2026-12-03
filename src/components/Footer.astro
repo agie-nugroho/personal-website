@@ -1,77 +1,111 @@
 ---
 import Icon from "./Icon.astro";
 import { nav, site } from "../data/site";
+import { withBase } from "../lib/paths";
 
+interface Props {
+  /** False on case study pages, so the section links point back home. */
+  home?: boolean;
+}
+
+const { home = true } = Astro.props;
+const href = (id: string) => (home ? `#${id}` : withBase(`/#${id}`));
 const year = new Date().getFullYear();
+
+const elsewhere = [
+  { label: "Email", href: `mailto:${site.email}`, icon: "mail", external: false },
+  { label: "LinkedIn", href: site.linkedin, icon: "linkedin", external: true },
+  { label: "GitHub", href: site.github, icon: "github", external: true },
+] as const;
 ---
 
-<footer class="border-t border-line">
-  <div class="shell flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between md:py-12">
-    <div class="flex items-center gap-3">
-      <span
-        class="flex h-9 w-9 items-center justify-center rounded-[9px] bg-ink font-mono text-[11px] tracking-[0.06em] text-paper"
-        >{site.initials}</span
-      >
-      <div>
-        <p class="text-[13.5px] font-medium leading-tight">{site.name}</p>
-        <p class="font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
-          {site.role} — {site.location}
+<footer class="site-footer border-t border-line">
+  <div class="shell">
+    <div class="grid gap-10 pt-12 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-14 md:pt-16 lg:gap-20">
+      <div data-reveal class="max-w-[30rem]">
+        <p class="flex items-center gap-2.5 text-[14px] font-medium text-ink-soft">
+          <span class="status-dot shrink-0" aria-hidden="true"></span>
+          {site.availability}
         </p>
+        <p class="display mt-4 text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.02]">
+          <span class="mask"><span class="mask-inner">Thank you</span></span>
+          <span class="mask"><em class="mask-inner text-accent">for visiting.</em></span>
+        </p>
+        <p class="mt-4 max-w-[26rem] text-[15px] text-ink-soft">
+          If you are hiring a data analyst, I would be glad to hear from you.
+        </p>
+        <p class="mt-4 text-[14px] text-muted">
+          {site.location}
+          <span class="num" data-local-time hidden>
+            · <time></time> WIB
+          </span>
+        </p>
+      </div>
+
+      <nav aria-label="Footer" data-reveal style="--i:1">
+        <p class="label">Sections</p>
+        <ul class="mt-2 grid grid-cols-2 gap-x-8 md:grid-cols-1">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={href(item.id)} class="text-link tap text-[15px]">{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div data-reveal style="--i:2">
+        <p class="label">Elsewhere</p>
+        <ul class="mt-2 grid grid-cols-2 gap-x-8 md:grid-cols-1">
+          {
+            elsewhere.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="group tap gap-2.5 text-[15px] text-ink transition-colors hover:text-accent"
+                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  <Icon name={link.icon} size={16} class="text-muted transition-colors group-hover:text-accent" />
+                  {link.label}
+                  {link.external && <span class="sr-only">(opens in a new tab)</span>}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href={site.cv} download class="group tap gap-2.5 text-[15px] text-ink transition-colors hover:text-accent">
+              <Icon name="download" size={16} class="text-muted transition-colors group-hover:text-accent" />
+              CV (PDF)
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
 
-    <nav aria-label="Footer">
-      <ul class="flex flex-wrap gap-x-6 gap-y-2">
-        {
-          nav.map((item) => (
-            <li>
-              <a
-                href={`#${item.id}`}
-                class="font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-ink"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    <div class="flex items-center gap-2">
-      <a
-        href={site.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="GitHub profile"
-        class="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors duration-300 hover:border-ink hover:text-ink"
-      >
-        <Icon name="github" size={14} />
-      </a>
-      <a
-        href={site.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="LinkedIn profile"
-        class="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors duration-300 hover:border-ink hover:text-ink"
-      >
-        <Icon name="linkedin" size={14} />
-      </a>
-      <a
-        href={`mailto:${site.email}`}
-        aria-label="Send an email"
-        class="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors duration-300 hover:border-ink hover:text-ink"
-      >
-        <Icon name="mail" size={14} />
-      </a>
+    <div class="mt-12 flex flex-col gap-1 border-t border-line py-5 pr-16 text-[13.5px] text-muted sm:flex-row sm:items-center sm:justify-between xl:pr-0">
+      <p>© {year} {site.name}</p>
+      <p>Built with Astro and Tailwind CSS.</p>
     </div>
   </div>
-
-  <div class="shell flex flex-col gap-2 border-t border-line py-5 md:flex-row md:items-center md:justify-between">
-    <p class="font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted">
-      © {year} {site.name}. All rights reserved.
-    </p>
-    <p class="font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted">
-      Built with data, curiosity and a lot of coffee.
-    </p>
-  </div>
 </footer>
+
+<script>
+  /* Local time in Bekasi (WIB), so visitors in other time zones know when a
+     reply is likely. Hidden until the first update so it never shows empty. */
+  const holder = document.querySelector<HTMLElement>("[data-local-time]");
+  const slot = holder?.querySelector("time");
+  if (holder && slot) {
+    const format = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Jakarta",
+    });
+    const tick = () => {
+      slot.textContent = format.format(new Date());
+    };
+    tick();
+    holder.hidden = false;
+    window.setInterval(tick, 30_000);
+  }
+</script>

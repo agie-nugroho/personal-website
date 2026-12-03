@@ -6,9 +6,11 @@ type Props = {
   size?: number;
   class?: string;
   strokeWidth?: number;
+  /** data-* hooks are passed through so scripts can find the icon. */
+  [key: `data-${string}`]: string | boolean | undefined;
 };
 
-const { name, size = 18, class: className = "", strokeWidth = 1.6 } = Astro.props;
+const { name, size = 18, class: className = "", strokeWidth = 1.6, ...rest } = Astro.props;
 
 const isFilled = name in fillIcons;
 const markup = isFilled
@@ -29,5 +31,6 @@ const markup = isFilled
   class={className}
   aria-hidden="true"
   focusable="false"
+  {...rest}
   set:html={markup}
 />

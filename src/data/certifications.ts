@@ -10,8 +10,8 @@ export const certifications: Certification[] = [
   {
     title: "Coding Camp powered by DBS Foundation",
     issuer: "DBS Foundation × Dicoding",
-    period: "Feb — Jul 2025",
-    track: "Full-stack web development",
+    period: "Feb – Jul 2025",
+    track: "900+ hours, web development",
     href: "https://www.linkedin.com/in/agie-nugroho/overlay/Position/2803459385/treasury/?profileId=ACoAAFSqoUQB9lA-YzVhGw1DMrVcMg5gjMpZ_mA",
   },
   {
@@ -45,7 +45,7 @@ export const certifications: Certification[] = [
   {
     title: "Fundamental Algoritma",
     issuer: "Coding Studio",
-    period: "Mei 2026",
+    period: "May 2026",
     track: "Programming logic",
     href: "https://member.codingstudio.id/certificate/vMG2rkNNL8",
   },

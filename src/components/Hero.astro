@@ -1,132 +1,235 @@
 ---
 import Icon from "./Icon.astro";
+import ReadMore from "./ReadMore.astro";
 import { site } from "../data/site";
 
-const meta = [
-  { label: "Based in", value: "Bekasi, Indonesia" },
-  { label: "Education", value: "S.Mat. ( Mathematics )" },
-  { label: "Focus", value: "Analytics & BI" },
-  { label: "Availability", value: "Open to opportunities" },
+const facts = [
+  { label: "Degree", value: "Mathematics (S.Mat.), Universitas Jenderal Soedirman" },
+  { label: "GPA", value: "3.80 / 4.00", count: true },
+  { label: "Internship", value: "BPS Kota Bekasi, data processing" },
+  { label: "Based in", value: site.location },
 ];
 ---
 
-<section
-  id="home"
-  data-section="home"
-  class="relative flex min-h-[100svh] flex-col overflow-hidden pb-10 pt-[120px] md:pb-12 md:pt-[144px]"
->
-  <div class="hairline-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+<!--
+  One photo, placed with grid areas:
+  - below 1024px: name and photo side by side, then text, then facts in a
+    compact 2-column grid, so the first screen shows who, what and the CTA.
+  - from 1024px: text on the left, photo and facts in a column on the right.
+-->
+<section id="top" class="relative pb-8 pt-20 md:pb-10 md:pt-24 lg:pb-14 lg:pt-28">
+  <div class="shell hero-grid">
+    <div class="[grid-area:intro]">
+      <p data-enter style="--i:0" class="flex items-start gap-2.5 text-[13.5px] font-medium leading-snug text-ink-soft md:items-center md:text-[14px]">
+        <span class="status-dot mt-[6px] shrink-0 md:mt-0" aria-hidden="true"></span>
+        {site.availability}
+      </p>
 
-  <svg
-    data-hero-chart
-    class="pointer-events-none absolute bottom-0 left-0 h-[46%] w-full text-accent opacity-40"
-    viewBox="0 0 1200 300"
-    preserveAspectRatio="none"
-    fill="none"
-    aria-hidden="true"
-  >
-    <defs>
-      <linearGradient id="hero-fill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="currentColor" stop-opacity="0.14"></stop>
-        <stop offset="100%" stop-color="currentColor" stop-opacity="0"></stop>
-      </linearGradient>
-    </defs>
-    <path
-      id="hero-area"
-      d="M0 300 L0 220 L100 190 L200 210 L300 150 L400 170 L500 110 L600 140 L700 90 L800 120 L900 60 L1000 95 L1100 40 L1200 70 L1200 300 Z"
-      fill="url(#hero-fill)"
-      opacity="0"></path>
-    <polyline
-      id="hero-line"
-      points="0,220 100,190 200,210 300,150 400,170 500,110 600,140 700,90 800,120 900,60 1000,95 1100,40 1200,70"
-      stroke="currentColor"
-      stroke-width="1.5"
-      stroke-linecap="round"
-      stroke-linejoin="round"></polyline>
-    <g id="hero-cursor" opacity="0">
-      <line
-        id="hero-guide"
-        y1="0"
-        y2="300"
-        stroke="currentColor"
-        stroke-width="1"
-        stroke-dasharray="3 6"
-        opacity="0.5"></line>
-      <circle id="hero-halo" r="10" fill="currentColor" opacity="0.16"></circle>
-      <circle id="hero-dot" r="3.5" fill="currentColor"></circle>
-    </g>
-  </svg>
-
-  <div class="shell relative z-10">
-    <div class="flex flex-col gap-9 border-b border-line pb-9 md:gap-12 md:pb-11">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <p class="eyebrow flex items-center gap-2.5">
-          <span class="relative flex h-1.5 w-1.5">
-            <span class="absolute inset-0 animate-ping rounded-full bg-accent opacity-60"></span>
-            <span class="relative h-1.5 w-1.5 rounded-full bg-accent"></span>
-          </span>
-          Portfolio — 2026
-        </p>
-        <p class="eyebrow flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
-          <Icon name="map-pin" size={12} />
-          {site.location}
-          <span class="text-line-strong" aria-hidden="true">·</span>
-          <span data-local-time>—</span>
-        </p>
-      </div>
-
-      <div>
-        <p class="mb-5 max-w-md text-[13.5px] leading-relaxed text-muted" data-reveal>
-          Hi, I'm Agie Nugroho — a data analyst with a mathematician's habit of
-          checking the assumptions first.
-        </p>
-
-        <h1
-          class="font-display text-[clamp(2.85rem,8.6vw,7.2rem)] leading-[0.93] tracking-[-0.025em]"
-        >
-          <span class="block overflow-hidden pb-[0.04em]" data-hero-line>
-            <span class="block">I turn raw data</span>
-          </span>
-          <span class="block overflow-hidden pb-[0.06em]" data-hero-line>
-            <span class="block">into <em class="italic text-accent">decisions</em>.</span>
-          </span>
+      <div class="hero-name mt-4 md:mt-6">
+        <h1 class="display leading-[0.92] tracking-[-0.025em]">
+          <span class="mask"><span class="mask-inner hero-line" style="--i:1">Agie</span></span>
+          <span class="mask hero-indent"><em class="mask-inner hero-line text-accent" style="--i:2"><span class="name-sheen">Nugroho</span></em></span>
         </h1>
-      </div>
-
-      <div class="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-end md:gap-16">
-        <p class="max-w-xl text-[14.5px] leading-relaxed text-ink-soft md:text-[15.5px]" data-reveal>
-          Mathematics graduate from Universitas Jenderal Soedirman, focused on
-          analytics, business intelligence and visualisation — helping teams read
-          their numbers clearly and act on them with confidence.
+        <p data-enter style="--i:3" class="hero-role">
+          <span class="hero-role-rule" aria-hidden="true"></span>
+          <span class="font-medium text-ink">{site.role}</span>
+          <span class="text-muted">Mathematics graduate</span>
         </p>
-
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 md:justify-end" data-reveal>
-          <a href={site.cv} download class="btn btn-solid" data-magnetic>
-            <Icon name="download" size={15} />
-            Download CV
-          </a>
-          <a href="#work" class="btn btn-outline" data-magnetic>
-            View selected work
-            <Icon name="arrow-down" size={15} />
-          </a>
-          <a href={`mailto:${site.email}`} class="link-line font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-ink">Email me</a>
-        </div>
       </div>
     </div>
 
-    <dl
-      class="grid grid-cols-2 gap-x-6 gap-y-6 pt-7 sm:grid-cols-4 md:pt-9"
-      data-reveal
-      aria-label="Quick facts"
-    >
+    <div class="[grid-area:photo]" data-enter="clip">
+      <div class="portrait overflow-hidden bg-raise">
+        <img
+          src={site.photo}
+          alt="Portrait of Agie Nugroho in a dark suit and tie"
+          width="408"
+          height="612"
+          fetchpriority="high"
+          class="parallax aspect-[4/5] w-full bg-white object-cover object-top"
+          data-parallax
+        />
+      </div>
+    </div>
+
+    <div class="[grid-area:body]">
+      <div data-enter style="--i:4" class="mt-6 max-w-[36rem] md:mt-8">
+        <ReadMore height="6.4rem">
+          <div class="space-y-4 text-[17px] text-ink-soft md:text-[18px]">
+            <p>
+              I studied Mathematics at Universitas Jenderal Soedirman and I'm looking for
+              my first full-time role as a data analyst.
+            </p>
+            <p>
+              Most of my work so far happens before the charts: checking, cleaning and
+              validating data so the numbers can be trusted. I did that for 50+ survey
+              datasets during an internship at Statistics Indonesia (BPS), and it runs
+              through the <a href="#projects" class="text-link">five projects below</a>.
+              I work mainly in SQL, Excel and Python.
+            </p>
+          </div>
+        </ReadMore>
+      </div>
+
+      <div data-enter style="--i:5" class="mt-6 flex flex-wrap gap-3 md:mt-8 lg:mt-10">
+        <a href={site.cv} download class="btn btn-solid">
+          Download CV (PDF)
+          <Icon name="download" size={16} />
+        </a>
+        <a href={`mailto:${site.email}`} class="btn btn-outline">Email me</a>
+      </div>
+    </div>
+
+    <dl data-enter style="--i:6" class="hero-facts [grid-area:facts] text-[14px]">
       {
-        meta.map((item) => (
-          <div class="flex flex-col gap-1.5">
-            <dt class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">{item.label}</dt>
-            <dd class="text-[13.5px] leading-snug text-ink">{item.value}</dd>
+        facts.map((fact) => (
+          <div class="hero-fact">
+            <dt class="text-muted">{fact.label}</dt>
+            <dd class="num font-medium text-ink" data-count={fact.count ? "" : undefined}>{fact.value}</dd>
           </div>
         ))
       }
     </dl>
   </div>
 </section>
+
+<style>
+  /* Name lockup: "Nugroho" is set in from the left edge, and from 640px the
+     role sits in the space beside "Agie", its last line on the same baseline.
+     Offsets are in units of the name size (--name): "Agie" is 1.34em wide
+     with this tracking, and the first baseline sits 0.80em below the top. */
+  .hero-name {
+    --name: clamp(3.25rem, 11vw, 8.5rem);
+    position: relative;
+  }
+  .hero-name h1 {
+    font-size: var(--name);
+  }
+  .hero-indent {
+    padding-left: 0.42em;
+  }
+  /* Role and degree stack on two lines at every size, so nothing is left
+     hanging at the end of a wrapped line on narrow phones. */
+  .hero-role {
+    margin-top: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .hero-role-rule {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .hero-role {
+      position: absolute;
+      top: 0;
+      left: calc(var(--name) * 1.34 + 1.25rem);
+      height: calc(var(--name) * 0.8 + 0.3em);
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      font-size: 14px;
+    }
+    .hero-role-rule {
+      display: block;
+      width: 2rem;
+      height: 1px;
+      margin-bottom: 0.7rem;
+      background: var(--accent);
+      transform-origin: left;
+      animation: rule-breathe 7s var(--ease-out) 1.6s infinite;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-role {
+      font-size: 15px;
+    }
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    grid-template-areas:
+      "intro photo"
+      "body body"
+      "facts facts";
+    column-gap: 1.25rem;
+    align-items: end;
+  }
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .hero-fact {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-fact dt {
+    font-size: 12.5px;
+  }
+  .hero-fact dd {
+    margin-top: 0.15rem;
+    line-height: 1.45;
+  }
+
+  @media (min-width: 640px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) 11rem;
+      column-gap: 2.5rem;
+    }
+  }
+
+  /* From tablet up the photo spans the name and the bio rows, so the text
+     starts right under the navbar instead of being pushed down to the
+     photo's bottom edge. */
+  @media (min-width: 768px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+      grid-template-areas:
+        "intro photo"
+        "body photo"
+        "facts facts";
+      grid-template-rows: auto 1fr auto;
+      column-gap: 3rem;
+      align-items: start;
+    }
+    .hero-facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 1.5rem;
+      margin-top: 2.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) 340px;
+      grid-template-areas:
+        "intro photo"
+        "body photo"
+        "body facts";
+      grid-template-rows: auto auto 1fr;
+      column-gap: 6rem;
+    }
+    .hero-facts {
+      grid-template-columns: 1fr;
+      margin-top: 1.75rem;
+    }
+    .hero-fact {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+    .hero-fact dt {
+      font-size: 14px;
+    }
+    .hero-fact dd {
+      margin-top: 0;
+    }
+  }
+</style>
